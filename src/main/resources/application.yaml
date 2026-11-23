@@ -1,0 +1,31 @@
+server:
+  port: 10080
+
+discovery:
+  schedule: '0 */1 * ? * *'
+  getConfigurationSchedule: '0 */2 * ? * *'
+  validateNetworkInterfacesSchedule: '0 */1 * ? * *'
+  apiServerURL: https://lift-az1.in.graphica.com.au:10081
+  apiServerGetAgentConfigurationEP: /agent/config
+  apiServerSaveDeviceEP: /devices
+  apiServerFetchCredentialsEP: /devices/credentials/mac-address
+  apiServerGetMACDetailsEP: /agent/mac-address
+  apiServerPublishDeviceDetailsEP: /agent/devices
+  httpConnectionTimeout: 10000
+  wsDiscoveryTimeout: 10000
+
+#isProactive: true
+
+spring:
+  task:
+    scheduling:
+      pool:
+        size: 5
+  main:
+    web-application-type: reactive
+    webclient:
+      timeout: 10000
+
+## Change the path to appropriate location
+LOG_PATH: logs
+AGENT_ID: SAA_AGENT_01

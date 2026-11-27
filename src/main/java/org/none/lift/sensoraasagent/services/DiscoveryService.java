@@ -11,8 +11,8 @@ import org.none.lift.sensoraasagent.dto.*;
 import org.none.lift.sensoraasagent.interfaces.DeviceSEIInterface;
 import org.none.lift.sensoraasagent.schedulers.ScheduledTasks;
 import org.none.lift.sensoraasagent.util.HashUtil;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import jakarta.xml.ws.EndpointReference;
 import lombok.RequiredArgsConstructor;
 import onvif_relay.relay.invokers.CheckClockSyncAndAccess;
@@ -285,7 +285,7 @@ public class DiscoveryService {
 
                             res = deviceSEIInterface.getDeviceDetailsDirect(addr, GetStreamUri.class.getSimpleName(), "{\n" +
                                     "  \"streamSetup\": {\n" +
-                                    "    \"stream\": \"" + StreamType.RTP___UNICAST + "\",\n" +
+                                    "    \"stream\": \"" + StreamType.RTP_UNICAST + "\",\n" +
                                     "    \"transport\": {\n" +
                                     "      \"protocol\": \"" + TransportProtocol.RTSP + "\"\n" +
                                     "    }\n" +

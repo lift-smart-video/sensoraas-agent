@@ -4,10 +4,11 @@
 
 package org.none.lift.sensoraasagent.util;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.SerializationFeature;
 
 import java.lang.reflect.Field;
 import java.math.BigInteger;
@@ -19,7 +20,8 @@ public final class HashUtil {
     private HashUtil() {
     }
 
-    private static final ObjectMapper objectMapper = new ObjectMapper().enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS);
+    private static final ObjectMapper objectMapper = JsonMapper.builder()
+                           .enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS).build();
     // List of field names to ignore during hashing
     public static final List<String> IGNORED_FIELDS = List.of("systemDateAndTimeResponse", "isProcessed", "hash", "deviceAddress", "ipAddress", "macAddress", "hostMACAddress");
 
@@ -85,7 +87,7 @@ public final class HashUtil {
         }
     }
 
-    public static String generateHash(Object object, String jsonString) throws JsonProcessingException, NoSuchAlgorithmException {
+    public static String generateHash(Object object, String jsonString) throws JacksonException, NoSuchAlgorithmException {
         // Convert object to JSON string
 //        String jsonString = objectMapper.writeValueAsString(object);
 
@@ -112,7 +114,7 @@ public final class HashUtil {
     private static JsonNode removeField(JsonNode jsonNode, String fieldName) {
         if (jsonNode.isObject()) {
             Map<String, JsonNode> updatedFields = new HashMap<>();
-            jsonNode.fields().forEachRemaining(entry -> {
+            jsonNode.properties().forEach(entry -> {
                 if (!entry.getKey().equals(fieldName)) {
                     updatedFields.put(entry.getKey(), entry.getValue());
                 }
@@ -125,7 +127,7 @@ public final class HashUtil {
     private static JsonNode sortJsonFields(JsonNode jsonNode) {
         if (jsonNode.isObject()) {
             Map<String, JsonNode> sortedFields = new TreeMap<>();
-            jsonNode.fields().forEachRemaining(entry -> {
+            jsonNode.properties().forEach(entry -> {
                 sortedFields.put(entry.getKey(), entry.getValue());
             });
             return objectMapper.valueToTree(sortedFields);

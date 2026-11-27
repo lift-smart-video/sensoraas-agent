@@ -78,7 +78,7 @@ public class DiscoveryService {
     private String agentConfigScheduleExpression;
     @Value("${discovery.validateNetworkInterfacesSchedule}")
     private String validateNetworkInterfacesSchedule;
-    @Value("${testing}")
+    @Value("${testing:false}")
     private boolean isTesting;
     ObjectMapper objectMapper = new ObjectMapper();
 

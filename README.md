@@ -4,7 +4,7 @@ LIFT Smart Video Platform Discovery Agent for Edge Devices.
 
 ## Getting Started
 
-This project is based on Spring Boot (3.2.2) framework. It exposes services via REST APIs.
+This project is based on Spring Boot (4.1.3 was 3.2.2) framework. It exposes services via REST APIs.
 
 ## FLow Diagram
 
@@ -14,7 +14,7 @@ This project is based on Spring Boot (3.2.2) framework. It exposes services via 
 
 For building and running the application you need:
 
-- [JDK17](https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/downloads-list.html)
+- [JDK25](https://docs.aws.amazon.com/corretto/latest/corretto-25-ug/downloads-list.html)
 - [Maven 3](https://maven.apache.org/)
 
 ## Running the application locally
